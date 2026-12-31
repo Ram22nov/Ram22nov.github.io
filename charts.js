@@ -104,26 +104,29 @@ const charts = {
   },
 
   pension(svg, w, h) {
-    const left = 34, bottom = h - 28, step = (w - left) / 20;
-    const y = scale(0, 48, bottom, 10), mid = (i) => left + (i + 0.5) * step;
-    for (const v of [0, 20, 40]) {
+    const left = 36, bottom = h - 28, step = (w - left) / pension.due.length;
+    const y = scale(0, 1720, bottom, 6), mid = (i) => left + (i + 0.5) * step;
+    for (const v of [0, 500, 1000, 1500]) {
       svg.append(el("line", { class: v ? "grid" : "zero", x1: left, x2: w, y1: y(v), y2: y(v) }),
-        el("text", { x: left - 8, y: y(v) + 4.5, "text-anchor": "end" }, v ? `$${v}` : "0"));
+        el("text", { x: left - 8, y: y(v) + 4.5, "text-anchor": "end" }, v ? `$${v / 1000}` : "0"));
     }
-    pension.due.forEach((_, i) => {
-      const x = left + i * step + 2, a = pension.linked[i], b = pension.ordinary[i];
-      const gap = b > 0.5 ? 1 : 0;
-      svg.append(el("path", { class: "bar gold", d: bar(x, bottom, step - 4, y(a) + gap, b > 0.5 ? 0 : 3) }));
-      if (b > 0.5) svg.append(el("path", { class: "bar sky", d: bar(x, y(a) - gap, step - 4, y(a + b), 3) }));
+    pension.due.forEach((due, i) => {
+      if (!due) return;
+      const x = left + i * step + 2, cash = due - pension.bonds[i];
+      const slice = y(cash) - y(due) > 1; // thinner than that, the bonds cannot be seen
+      svg.append(el("path", { class: "bar sky", d: bar(x, bottom, step - 4, slice ? y(cash) + 1.5 : y(due), slice ? 0 : 3) }));
+      if (slice) svg.append(el("path", { class: "bar gold", d: bar(x, y(cash), step - 4, y(due), 3) }));
     });
-    svg.append(el("path", { class: "paper line", d: curve(pension.due.map((v, i) => [mid(i), y(v)])) }));
-    for (const year of [1, 5, 10, 15, 20]) svg.append(el("text", { x: mid(year - 1), y: h - 6, "text-anchor": "middle" }, year === 1 ? "Year 1" : year));
+    svg.append(el("text", { class: "strong", x: mid(3) - step / 2 + 4, y: y(1690) + 5 }, "$1.69 billion in 2029"));
+    for (const i of [0, 4, 9, 14]) svg.append(el("text", { x: mid(i), y: h - 6, "text-anchor": "middle" }, pension.start + i));
+    svg.append(el("text", { x: w, y: h - 6, "text-anchor": "end" }, pension.start + 19));
+    const money = (v) => (v < 1000 ? `$${v} million` : `$${(v / 1000).toFixed(2)} billion`);
     return {
       steps: pension.due.map((_, i) => mid(i)),
       say: (i) => {
-        const bonds = pension.linked[i] + pension.ordinary[i], gap = pension.due[i] - bonds;
-        return [`Year ${i + 1}: $${pension.due[i].toFixed(1)} million due`,
-          `Bonds pay $${bonds.toFixed(1)} million. ${gap > 0 ? `Cash covers the other $${gap.toFixed(1)} million.` : `The extra $${(-gap).toFixed(1)} million is kept as cash.`}`];
+        const due = pension.due[i], bonds = pension.bonds[i];
+        return [`${pension.start + i}: ${due ? "" : "less than "}${money(due || 5)} due`,
+          !due ? "The last payments are small." : bonds ? `Bonds pay $${bonds} million of it, cash pays the rest.` : "Cash pays nearly all of it."];
       },
     };
   },

@@ -13,11 +13,12 @@ const hedging = {
   monthly: [0.3, 0.31, 0.29, 0.37, 0.44, 0.66, 0.69, 0.63, 0.87, 0.88, 1.22, 1.51, 1.47, 1.87, 2.3, 2.58, 3.2, 3.35, 3.58, 3.94, 4.16, 4.66, 4.74, 4.48, 4.94, 5.08, 4.73, 4.6, 3.99, 3.8, 3.3, 2.99, 2.35, 2.46, 2.13, 1.87, 1.51, 1.57, 1.33, 1.04, 0.92, 0.7, 0.5, 0.23, 0.08, 0.03, 0.0],
 };
 
-// pension-cash-flow-matching, results/funding.csv: million dollars in each of the 20 years.
+// pension-cash-flow-matching, CFRM507_Project1: the bars of slide 4, in millions of today's dollars, for the
+// years 2027 to 2046. `due` is rounded to 10 million and `bonds`, the part that bonds pay, to 1 million.
 const pension = {
-  due: [47.1, 45.5, 43.9, 42.1, 40.2, 38.3, 36.2, 34.1, 31.8, 29.5, 27.2, 24.8, 22.4, 20.1, 17.7, 15.5, 13.3, 11.3, 9.4, 7.7],
-  linked: [30.0, 28.1, 17.2, 44.2, 35.9, 29.5, 26.0, 3.0, 13.4, 2.8, 14.1, 13.6, 28.0, 13.4, 21.5, 11.0, 18.4, 3.0, 13.0, 4.1],
-  ordinary: [3.5, 3.4, 3.3, 3.3, 3.2, 3.1, 3.0, 22.0, 2.0, 15.9, 19.3, 5.2, 0.2, 5.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  start: 2027,
+  due: [840, 1540, 1690, 1550, 1290, 1000, 730, 510, 340, 210, 130, 70, 40, 20, 10, 0, 0, 0, 0, 0],
+  bonds: [84, 35, 24, 23, 23, 2, 2, 2, 13, 12, 12, 22, 20, 0, 0, 0, 0, 0, 0, 0],
 };
 
 // recession-classifier: value of Rule R (penalty 1) for every month from January 1990 to July 2026.

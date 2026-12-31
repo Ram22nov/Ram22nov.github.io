@@ -145,8 +145,10 @@ figcaption b { font-weight: 500; color: var(--paper); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .code { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; line-height: 30px; white-space: nowrap; text-decoration: none; }
 .code:hover { color: var(--gold); }
+.foot.two { flex-wrap: wrap; row-gap: 14px; } /* two links: they move below the tags when there is no room */
+.open { display: flex; gap: 18px; }
 .code svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tags li { font-size: 14px; line-height: 1; color: var(--mist); border: 1px solid var(--rule); border-radius: 4px; padding: 7px 10px; }
+.tags li { white-space: nowrap; font-size: 14px; line-height: 1; color: var(--mist); border: 1px solid var(--rule); border-radius: 4px; padding: 7px 10px; }
 
 .sub { font-size: 30px; margin: 64px 0 10px; }
 .rows li { display: grid; grid-template-columns: 270px 1fr 210px; gap: 32px; padding: 20px 0; border-top: 1px solid var(--rule); }
