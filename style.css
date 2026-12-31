@@ -68,11 +68,13 @@ h1 { font-size: clamp(56px, 8.2vw, 112px); line-height: 0.94; letter-spacing: -0
 .hero .wrap > * { max-width: min(620px, 52vw); }
 .lead { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.42; margin-top: 30px; }
 .about { color: var(--mist); margin-top: 18px; }
-.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.links { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .links a { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); font-weight: 500; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
 .links a:hover { border-color: var(--mist); }
 .links .main { background: var(--gold); border-color: var(--gold); color: #1d1503; }
 .links .main:hover { background: #ffdb8a; border-color: #ffdb8a; }
+.note { position: absolute; z-index: 2; left: 0; top: calc(100% + 10px); padding: 8px 12px; border-radius: 6px; background: var(--paper); color: var(--panel); font-size: 14px; line-height: 1.4; white-space: nowrap; scroll-margin-bottom: 16px; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.note.on { opacity: 1; pointer-events: auto; }
 .links svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Projects */

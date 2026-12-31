@@ -10,6 +10,34 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// The email buttons. A mail link does nothing on a computer without a mail app, so a click also copies the
+// address and says so below the buttons.
+for (const link of document.querySelectorAll('.links a[href^="mailto:"]')) {
+  const address = link.href.slice("mailto:".length);
+  const note = document.createElement("span");
+  note.className = "note";
+  note.setAttribute("role", "status");
+  link.after(note);
+  let timer;
+  link.addEventListener("click", async () => {
+    let text = address;
+    try {
+      await navigator.clipboard.writeText(address);
+      text = `Address copied: ${address}`;
+    } catch {
+      // The browser does not allow copying. The note still shows the address.
+    }
+    note.textContent = text;
+    const listLeft = note.offsetParent.getBoundingClientRect().left;
+    const room = document.documentElement.clientWidth - 16 - listLeft - note.offsetWidth;
+    note.style.left = `${Math.min(link.offsetLeft, room)}px`; // under the button, but inside the window
+    note.classList.add("on");
+    note.scrollIntoView({ block: "nearest" }); // moves the page only if the button is at the bottom of the window
+    clearTimeout(timer);
+    timer = setTimeout(() => note.classList.remove("on"), 5000);
+  });
+}
+
 // The candles on the front page. The prices are simulated: a random walk with a small upward trend.
 // The random numbers are always the same, so every visitor starts with the same picture.
 {

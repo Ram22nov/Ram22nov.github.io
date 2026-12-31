@@ -10,7 +10,7 @@ index.html    all the text
 style.css     colors, type and layout
 data.js       the numbers behind the charts, and the project file each one comes from
 charts.js     draws the charts
-script.js     the top bar and the moving candles on the front page (simulated prices)
+script.js     the top bar, the email buttons and the moving candles on the front page (simulated prices)
 ```
 
 To change something, edit the text in `index.html`, commit and push.
