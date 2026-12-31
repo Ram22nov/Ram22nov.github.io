@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rameshwar Shinde</title>
+  <meta name="description" content="Master's student in Computational Finance and Risk Management at the University of Washington. Projects in market making, option hedging, optimization and machine learning.">
+  <meta property="og:title" content="Rameshwar Shinde">
+  <meta property="og:description" content="Computational finance at the University of Washington. Market making, option hedging, optimization and machine learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ram22nov.github.io/">
+  <meta property="og:image" content="https://ram22nov.github.io/preview.png">
+  <meta property="og:image:alt" content="Rameshwar Shinde, master's student in Computational Finance and Risk Management, University of Washington">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ram22nov.github.io/">
+  <meta name="theme-color" content="#0f1113">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rameshwar Shinde",
+      "url": "https://ram22nov.github.io/",
+      "sameAs": ["https://github.com/Ram22nov", "https://www.linkedin.com/in/rameshwar-shinde-703611223"],
+      "affiliation": "University of Washington",
+      "alumniOf": "Indian Institute of Technology Madras"
+    }
+  </script>
+</head>
+<body>
+  <!-- Icons: Lucide, ISC License, https://lucide.dev -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  </svg>
+
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="me" href="#top">Rameshwar Shinde</a>
+      <nav aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>Rameshwar Shinde</h1>
+        <p class="lead">Master's student in Computational Finance and Risk Management at the University of
+          Washington, looking for a quant research or trading internship for summer 2027.</p>
+        <p class="about">I work on market making, option hedging and optimization, mostly in Python. Before this I
+          spent a year at Vantage Research building mathematical models of cancer therapies, and studied mechanical
+          engineering at IIT Madras.</p>
+        <ul class="links">
+          <li><a class="main" href="#projects">See my projects</a></li>
+          <li><a href="https://github.com/Ram22nov"><svg><use href="#github"/></svg>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/rameshwar-shinde-703611223"><svg><use href="#linkedin"/></svg>LinkedIn</a></li>
+          <li><a href="mailto:rvshinde@uw.edu"><svg><use href="#mail"/></svg>Email</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap projects">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>Every chart is drawn from the project's own results. The code is on GitHub.</p>
+      </div>
+
+      <article class="feature">
+        <div class="text">
+          <header>
+            <h3><a href="https://github.com/Ram22nov/lobmm">Market making on crypto order books</a></h3>
+            <p class="since">In progress, since November 2026</p>
+          </header>
+          <p>Can a market maker lose less to better-informed traders by reading the order book? I rebuilt 12 days of
+            Binance futures trading message by message and tested 19 signals for where the price goes next.</p>
+          <p>The simplest one wins: the balance between buyers and sellers waiting at the best price. It ranks the next
+            move no worse than machine learning on 18 features.</p>
+          <dl>
+            <div><dt>Order book</dt><dd>43 million messages replayed, no mismatch in 39.7 million reference snapshots</dd></div>
+            <div><dt>Signals</dt><dd>13 of 19 pass rules written down before the test</dd></div>
+            <div><dt>Next</dt><dd>Backtest of three quoting strategies</dd></div>
+          </dl>
+          <div class="foot">
+            <ul class="tags"><li>Python</li><li>Polars</li><li>Numba</li><li>LightGBM</li></ul>
+            <a class="code" href="https://github.com/Ram22nov/lobmm"><svg><use href="#github"/></svg>Code</a>
+          </div>
+        </div>
+        <figure>
+          <figcaption><b>Average price move in the next second</b>, by who is waiting at the best price. SOL futures on
+            Binance, 12 days. A tick is $0.01.</figcaption>
+          <div class="chart tall" data-chart="orderBook" role="img" aria-label="Bar chart. When nearly everything waiting at the best price is to sell, the price falls by 0.72 ticks in the next second. When nearly everything is to buy, it rises by 0.72 ticks. In between the move shrinks steadily to zero."></div>
+        </figure>
+      </article>
+
+      <div class="cards">
+        <article class="card">
+          <header>
+            <h3><a href="https://github.com/Ram22nov/options-hedging-simulator">Options hedging simulator</a></h3>
+            <p class="since">Since July 2026</p>
+          </header>
+          <p>Sells a call option in 10,000 simulated markets and hedges it with the stock. Hedging every day instead of
+            every month cuts the standard deviation of the result from $1.81 to $0.44. Once trading costs money, or the
+            price can jump, hedging more often stops being the answer.</p>
+          <figure>
+            <figcaption><b>Profit or loss per option after hedging</b></figcaption>
+            <div class="chart" data-chart="hedging" role="img" aria-label="Three overlapping distributions of profit and loss, all centered on zero. Monthly hedging spreads from minus 5 to plus 4 dollars, weekly hedging from minus 3 to plus 3, daily hedging stays mostly within one dollar."></div>
+          </figure>
+          <div class="foot">
+            <ul class="tags"><li>Python</li><li>NumPy</li><li>Monte Carlo</li><li>Black–Scholes</li></ul>
+            <a class="code" href="https://github.com/Ram22nov/options-hedging-simulator"><svg><use href="#github"/></svg>Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <header>
+            <h3><a href="https://github.com/Ram22nov/pension-cash-flow-matching">Pension <span class="keep">cash-flow</span> matching</a></h3>
+            <p class="since">Began as a course project at UW, autumn 2026</p>
+          </header>
+          <p>Finds the cheapest mix of bonds and cash that covers 20 years of pensions. In a made-up bond market the plan
+            costs $495 million, 18% less than holding only cash. The same model written again in R gives the same
+            answer.</p>
+          <figure>
+            <figcaption><b>What pays the pensions each year</b>, in millions of dollars</figcaption>
+            <ul class="key"><li class="gold bar">Inflation-linked bonds</li><li class="sky bar">Ordinary bonds</li><li class="paper thin">Pensions due</li></ul>
+            <div class="chart" data-chart="pension" role="img" aria-label="Bars for 20 years show payments from inflation-linked and ordinary bonds. A line shows the pensions due, falling from 47 million dollars in year 1 to 8 million in year 20. Cash covers the years in which bonds pay less than is due."></div>
+          </figure>
+          <div class="foot">
+            <ul class="tags"><li>Python</li><li>SciPy</li><li>R</li><li>Linear programming</li></ul>
+            <a class="code" href="https://github.com/Ram22nov/pension-cash-flow-matching"><svg><use href="#github"/></svg>Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <header>
+            <h3><a href="https://github.com/Ram22nov/recession-classifier">Recession classifier</a></h3>
+            <p class="since">Began as a course project at UW, autumn 2026</p>
+          </header>
+          <p>One rule on five monthly numbers about the US economy, fitted on 1967 to 1989 and tested on every month
+            since. When a miss and a false alarm count the same, it finds 31 of 36 recession months, with 9 false alarms
+            in 403 normal ones.</p>
+          <figure>
+            <figcaption><b>The rule's score since 1990.</b> Above the line it calls a recession. The shaded months are the official ones.</figcaption>
+            <div class="chart" data-chart="recession" role="img" aria-label="Line chart of the rule's score from 1990 to 2026. The score rises above the line in all four official recessions, 1990, 2001, 2008 and 2020, and briefly in a few normal months."></div>
+          </figure>
+          <div class="foot">
+            <ul class="tags"><li>R</li><li>CVXR</li><li>Convex optimization</li><li>FRED data</li></ul>
+            <a class="code" href="https://github.com/Ram22nov/recession-classifier"><svg><use href="#github"/></svg>Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <header>
+            <h3><a href="https://github.com/Ram22nov/pinn-beam-vibration">Physics-informed neural network</a></h3>
+            <p class="since">Began as research at IIT Madras, rebuilt in 2026</p>
+          </header>
+          <p>Learns how a steel bar vibrates from the equations alone, and lands within about 0.05% of a finite-element
+            solution. The way the equations are written matters most: given the textbook form, the same network ends up
+            56% off.</p>
+          <figure>
+            <figcaption><b>Movement of the bar's free end</b> over one swing</figcaption>
+            <ul class="key"><li class="paper ring">Finite elements</li><li class="gold thin">Network</li><li class="sky thin">Same network, textbook form</li></ul>
+            <div class="chart" data-chart="beam" role="img" aria-label="Line chart. The network trained on the rewritten equations follows the finite-element solution so closely that the two cannot be told apart. The network trained on the textbook equations drifts away and swings too slowly."></div>
+          </figure>
+          <div class="foot">
+            <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Differential equations</li></ul>
+            <a class="code" href="https://github.com/Ram22nov/pinn-beam-vibration"><svg><use href="#github"/></svg>Code</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub">Earlier projects</h3>
+      <ul class="rows">
+        <li>
+          <h4><a href="https://github.com/Ram22nov/Loan-Default-Prediction-Model">Loan default prediction</a></h4>
+          <p>My 2024 network was 89% accurate because zip codes in the data gave the answer away. Without them, the best
+            model only modestly beats the lender's own grade: AUC 0.723 against 0.686.</p>
+          <span>Python, TensorFlow, scikit-learn</span>
+        </li>
+        <li>
+          <h4><a href="https://github.com/Ram22nov/ANN_House_Price">House prices in King County</a></h4>
+          <p>Compares a neural network with other models on 21,597 sales. Boosted trees win, with an average miss of
+            $65,000 per house. The network misses by $74,000.</p>
+          <span>Python, TensorFlow, scikit-learn</span>
+        </li>
+        <li>
+          <h4><a href="https://github.com/Ram22nov/CNN-MalariaDetect">Malaria detection in blood cells</a></h4>
+          <p>A small image network, right on 94.5% of 2,600 test images. With a stricter rule it catches 97.6% of the
+            infected cells.</p>
+          <span>Python, TensorFlow</span>
+        </li>
+        <li>
+          <h4><a href="https://github.com/Ram22nov/OJ-Project">Online judge</a></h4>
+          <p>Write C, C++ or Python in the browser and get a verdict on every test case. Each program runs with limits on
+            time, memory and output.</p>
+          <span>Django, Docker</span>
+        </li>
+        <li>
+          <h4><a href="https://github.com/Ram22nov/Poll_App">Poll app</a></h4>
+          <p>Register, log in, vote once in each poll and see the results. The database itself enforces one vote per
+            person.</p>
+          <span>Django</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="experience" class="wrap split">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li>
+          <h3>Quantitative Modeler</h3>
+          <p class="org"><b>Vantage Research</b>, Chennai, India. Scientist I, promoted to Scientist II in April 2026.</p>
+          <p class="when">Jun 2025 – Jun 2026</p>
+          <ul>
+            <li>Built and calibrated differential-equation models of cancer therapies in MATLAB and R, fitting several
+              noisy time series at once.</li>
+            <li>Fitted in stages, so that each dataset settled one part of the model, then ranked model versions by
+              likelihood and checked which parameters drive the result.</li>
+            <li>Wrote the code that simulates groups of virtual patients, and used it to compare 8 dosing plans with about
+              900 patients each. The best one cut immune side effects of grade 2 or higher from 8.1% to 1.1% of simulated
+              patients, with the same effect on the tumor.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Software Engineering Extern (Full-Stack)</h3>
+          <p class="org"><b>AlgoUniversity</b>, remote</p>
+          <p class="when">May 2024 – Jul 2024</p>
+          <ul>
+            <li>Built an online judge in Django with accounts, a problem list, code submissions and automatic verdicts.</li>
+            <li>Packed it with Docker and deployed it on AWS. The current version is
+              <a href="https://github.com/Ram22nov/OJ-Project">on GitHub</a>.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Research Student</h3>
+          <p class="org"><b>Machine Tool Dynamics Lab, IIT Madras</b>, with Prof. Devadula</p>
+          <p class="when">Dec 2023 – Feb 2024</p>
+          <ul>
+            <li>Studied how a hollow boring bar, the steel bar that holds a cutting tool, vibrates, using the
+              <span class="keep">Euler–Bernoulli</span> beam equation in MATLAB.</li>
+            <li>Built a neural network in TensorFlow that solves the beam equation. It was an industry project, so that
+              code is private. The version on my GitHub was written new in 2026.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Data Analyst Intern</h3>
+          <p class="org"><b>Yuvashakti Skill India</b>, Pune, India</p>
+          <p class="when">May 2023 – Jul 2023</p>
+          <ul>
+            <li>Analyzed enrollment data from several branches and built Tableau dashboards that showed where resources
+              were not used well.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="poster" class="wrap split">
+      <h2>Conference poster</h2>
+      <div class="paper">
+        <h3>Model-informed dose priming strategy for T cell engagers: Leveraging early clinical data to mitigate CRS</h3>
+        <p>Goutam Nair, Saumya Yadav, Mrittika Roy, Abhijeet Singh, <b>Rameshwar Shinde</b>, Dinesh Bedathuru, Bhairav
+          Paleja, Rukmini Kumar</p>
+        <p class="venue">Poster, American Conference on Pharmacometrics (ACoP), 2025. I did the data analysis and wrote
+          the virtual-patient code.</p>
+      </div>
+    </section>
+
+    <section id="education" class="wrap split">
+      <h2>Education</h2>
+      <ol class="jobs">
+        <li>
+          <h3>M.S. in Computational Finance and Risk Management</h3>
+          <p class="org"><b>University of Washington</b>, Seattle, WA</p>
+          <p class="when">Sep 2026 – Dec 2027 (expected)</p>
+          <p>Courses so far: Investment Science, Options and Other Derivatives, Optimization Methods in Finance.</p>
+        </li>
+        <li>
+          <h3>B.Tech. in Mechanical Engineering</h3>
+          <p class="org"><b>Indian Institute of Technology Madras</b>, Chennai, India</p>
+          <p class="when">Nov 2021 – Jul 2025</p>
+          <p>Related courses: Econometrics, Machine Learning Techniques, Linear Algebra, Differential Equations, Database
+            Management Systems, Programming in Python.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" class="wrap split">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Quantitative finance</dt><dd>Risk-neutral pricing, binomial trees, Black–Scholes, Greeks and hedging, mean-variance, CAPM</dd></div>
+        <div><dt>Optimization</dt><dd>Linear, integer, quadratic, conic, dynamic and stochastic programming; robust optimization</dd></div>
+        <div><dt>Statistics and machine learning</dt><dd>Probability, Monte Carlo, time series, regression, random forests, XGBoost, neural networks</dd></div>
+        <div><dt>Programming</dt><dd>Python (NumPy, pandas, SciPy, scikit-learn, TensorFlow), C/C++, R (CVXR), MATLAB, SQL, Django, Docker, Git</dd></div>
+      </dl>
+    </section>
+
+    <section id="awards" class="wrap split">
+      <h2>Competitions and awards</h2>
+      <ul class="awards">
+        <li class="wide"><b>WorldQuant BRAIN</b> <span>Gold level</span> <p>An online platform for finding trading signals. I tested more than 180 on US stocks; seven passed its tests and were submitted.</p></li>
+        <li><b>Data Vizz 2.0</b> <span>Top 5 of 300+ teams</span> <p>Tableau analysis of more than 9,500 restaurants and a plan for entering the market.</p></li>
+        <li><b>Ecomatrix, Shaastra</b> <span>Top 10 of 350+ teams</span> <p>What the 2023 Cricket World Cup did to the economy and the stock market.</p></li>
+        <li><b>Graph Camp, AlgoUniversity</b> <span>9th at IIT Madras</span> <p>A contest in graph algorithms.</p></li>
+        <li><b>Water polo, IIT Madras</b> <span>Gold medal</span> <p>Inter-hostel championship, 2023. Team captain in 2025.</p></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="wrap split contact">
+      <h2>Contact</h2>
+      <div>
+        <p>I'm looking for a quant research or trading internship for summer 2027. Email is the best way to reach me, and
+          I'm happy to send my resume.</p>
+        <ul class="links">
+          <li><a class="main" href="mailto:rvshinde@uw.edu"><svg><use href="#mail"/></svg>rvshinde@uw.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/rameshwar-shinde-703611223"><svg><use href="#linkedin"/></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/Ram22nov"><svg><use href="#github"/></svg>GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Rameshwar Shinde, Seattle</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
